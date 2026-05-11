@@ -1,6 +1,5 @@
 import React from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
-import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa"; // Added icons
 import "./Footer.css";
@@ -14,9 +13,6 @@ import shape5 from "../../assets/Shapes/shapes (5).png";
 import shape6 from "../../assets/Shapes/shapes (6).png";
 
 const Footer = ({ onContactClick }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
   const handleContactTrigger = (e) => {
     e.preventDefault();
     if (onContactClick) onContactClick();

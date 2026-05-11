@@ -7,7 +7,6 @@ import {
   ReviewStars,
 } from "../Testimonials/Ui/animated-cards-stack";
 import "../Testimonials/Testimonials.css";
-import { Avatar, AvatarFallback, AvatarImage } from "../Testimonials/Ui/avatar";
 
 const TESTIMONIALS = [
   {

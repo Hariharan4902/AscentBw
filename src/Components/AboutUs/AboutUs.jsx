@@ -5,15 +5,6 @@ import aboutImg from "../../assets/AboutUs.jpeg";
 import "./AboutSection.css";
 
 const AboutSection = () => {
-  const lineColors = [
-    "#4F226E",
-    "#08AE9B",
-    "#F15623",
-    "#F99D25",
-    "#D12B60",
-    "#009BD8",
-  ];
-
   return (
     <section className="about-agency-section">
       <Container style={{marginTop:"50px"}}>

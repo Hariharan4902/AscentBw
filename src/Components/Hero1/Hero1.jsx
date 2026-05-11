@@ -5,16 +5,8 @@ import heroVideo from "../../assets/showcase_video.mp4";
 import heroVideoMobile from "../../assets/showcase_video_mobile.mp4";
 
 const HeroVideo = () => {
-    const [isMuted, setIsMuted] = useState(true);
     const videoRef = useRef(null);
     const [videoSrc, setVideoSrc] = useState(window.innerWidth <= 991 ? heroVideoMobile : heroVideo);
-
-    const toggleAudio = () => {
-        if (videoRef.current) {
-            videoRef.current.muted = !isMuted;
-            setIsMuted(!isMuted);
-        }
-    };
 
     useEffect(() => {
         const handleResize = () => {
@@ -37,7 +29,7 @@ const HeroVideo = () => {
                 ref={videoRef}
                 autoPlay
                 loop
-                muted={isMuted}
+                muted={true}
                 playsInline
                 className="background-video"
             >
