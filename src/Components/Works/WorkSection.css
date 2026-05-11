@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- SECTION --- */
+.work-section {
+  padding: 120px 0;
+  background-color: #F9F9F9;
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- HEADER & FILTERS --- */
+.work-header {
+  margin-bottom: 60px;
+}
+
+.work-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  color: #0d1f46;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+.filter-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-pill {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1px solid #E5E5E5;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-pill:hover {
+  border-color: #0d1f46;
+  color: #0d1f46;
+}
+
+.filter-pill.active {
+  background-color: #0d1f46;
+  color: #fff;
+  border-color: #0d1f46;
+}
+
+/* --- DESKTOP GRID LAYOUT (Masonry Style) --- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 Columns */
+  gap: 40px; /* Desktop gap */
+  grid-auto-flow: dense;
+}
+
+/* --- WORK ITEM CONTAINER --- */
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer; /* POINTER CURSOR ADDED */
+  break-inside: avoid;
+}
+
+/* --- DESKTOP SPANS --- */
+.work-item.tall .work-card-inner {
+  aspect-ratio: 3 / 4; /* Portrait */
+}
+
+.work-item.wide {
+  grid-column: span 2;
+}
+.work-item.wide .work-card-inner {
+  aspect-ratio: 16 / 9; /* Landscape */
+}
+
+.work-item.standard .work-card-inner {
+  aspect-ratio: 4 / 3; /* Standard */
+}
+
+/* --- CARD VISUALS --- */
+.work-card-inner {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  /* Base shadow before hover */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  /* Transform origin for scale */
+  transform-origin: center;
+}
+
+.work-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- TEXT META --- */
+.work-meta h4 {
+  font-size: 1.35rem; /* Slightly larger for readability */
+  font-weight: 600;
+  color: #0d1f46;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.tag-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #999;
+}
+
+.dot {
+  color: #ccc;
+  font-size: 0.6rem;
+}
+
+/* --- RESPONSIVE TABLET --- */
+@media (max-width: 992px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  
+  /* Reset Wide spans on tablet */
+  .work-item.wide { grid-column: span 1; } 
+  .work-item.wide .work-card-inner { aspect-ratio: 4/3; }
+}
+
+/* --- RESPONSIVE MOBILE (Matching image_262bd4.png) --- */
+@media (max-width: 768px) {
+  .work-section {
+    padding: 60px 0;
+  }
+
+  .work-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+  }
+
+  /* Single Column Layout */
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 40px; /* Generous gap between mobile cards */
+  }
+
+  /* Reset all spans */
+  .work-item.wide, .work-item.standard, .work-item.tall {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+
+  /* Force aspect ratios to maintain visual interest on mobile */
+  /* We keep the Tall aspect ratio distinct from standard/wide */
+  .work-item.tall .work-card-inner {
+    aspect-ratio: 3 / 4; 
+  }
+  .work-item.standard .work-card-inner,
+  .work-item.wide .work-card-inner {
+    aspect-ratio: 4 / 3;
+  }
+  
+  .filter-wrapper {
+    overflow-x: auto;
+    padding-bottom: 10px;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+  }
+  
+  .filter-pill {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+/* WORK ITEM */
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+}
+
+/* CARD */
+.work-card-inner {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  will-change: transform;
+  transform-origin: center;
+}
+
+/* IMAGE */
+.work-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* DESKTOP GRID */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  grid-auto-flow: dense;
+}
+
+/* SIZE VARIANTS */
+.work-item.tall .work-card-inner {
+  aspect-ratio: 3 / 4;
+}
+
+.work-item.standard .work-card-inner {
+  aspect-ratio: 4 / 3;
+}
+
+.work-item.wide {
+  grid-column: span 2;
+}
+.work-item.wide .work-card-inner {
+  aspect-ratio: 16 / 9;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .work-item.wide {
+    grid-column: span 1;
+  }
+
+  .work-item.wide .work-card-inner {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ✅ MOBILE — TWO COLUMN */
+@media (max-width: 768px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .work-item.tall .work-card-inner {
+    aspect-ratio: 3 / 4;
+  }
+
+  .work-item.standard .work-card-inner,
+  .work-item.wide .work-card-inner {
+    aspect-ratio: 4 / 3;
+  }
+
+  .work-meta h4 {
+    font-size: 1rem;
+  }
+
+  .work-tags {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,120 @@
+.ascent-footer {
+  background-color: #ffffff;
+  padding-top: 40px;
+  position: relative;
+  overflow: hidden; /* Prevents shapes from causing horizontal scroll */
+}
+
+.footer-big-title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 550;
+  color: #0d1f46;
+  line-height: 1;
+}
+
+.get-in-touch-pill {
+  background-color: #0d1f46;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 45px;
+  font-weight: 600;
+}
+.footer-label{
+  font-size: 20px;
+  color: #0d1f46;
+  font-weight: 600;
+}
+/* --- THE STACKED SHAPES --- */
+.footer-bottom-section {
+  position: relative;
+  background-color: #0D1F46;
+  margin-top: 100px; /* Space for the link columns */
+}
+
+.shapes-stack-container {
+  position: absolute;
+  bottom: 66px; /* Sits exactly on top of the 4px color strip */
+  right: 0%;
+  width: 42%;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.falling-shape {
+  position: absolute;
+  bottom: 0;
+  height: clamp(60px, 10vw, 110px);
+  width: auto;
+  object-fit: contain;
+}
+
+/* Manual "Tangled" Spacing from Design */
+.s1 { left: 0%; transform-origin: bottom; }
+.s2 { left: 12%; height: clamp(70px, 12vw, 130px); z-index: 2; }
+.s3 { left: 28%; }
+.s4 { left: 45%; height: clamp(65px, 11vw, 120px); z-index: 3; }
+.s5 { left: 65%; }
+.s6 { left: 82%; }
+
+/* --- BRAND COLOR STRIP --- */
+.brand-color-strip {
+  display: flex;
+  height: 4px;
+  width: 100%;
+}
+
+.seg { flex: 1; height: 100%; }
+.s-purple { background: #4F226E; }
+.s-teal { background: #08AE9B; }
+.s-orange { background: #F15623; }
+.s-yellow { background: #F99D25; }
+.s-pink { background: #D12B60; }
+.s-blue { background: #009BD8; }
+
+.meta-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.social-icons-box {
+  display: flex;
+  gap: 20px;
+  font-size: 1.2rem;
+}
+
+.social-icons-box a {
+  color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.social-icons-box a:hover {
+  transform: translateY(-3px);
+  color: #009BD8;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 991px) {
+  .shapes-stack-container {
+    position: relative;
+    width: 100%;
+    right: 0;
+    top:0;
+    justify-content: center;
+    margin-top: 40px;
+    height: 100px;
+  }
+  
+  .falling-shape {
+    height: 60px;
+  }
+  
+  /* Reset left positions for a tighter mobile cluster */
+  .s1 { left: 5%; } .s2 { left: 20%; } .s3 { left: 35%; } 
+  .s4 { left: 50%; } .s5 { left: 65%; } .s6 { left: 80%; }
+}

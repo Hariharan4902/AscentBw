@@ -1,0 +1,51 @@
+/* --- Wrapper --- */
+.scroll-stack-wrapper1 {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Ensures the container handles full height content properly */
+  min-height: 100vh; 
+}
+
+/* --- Individual Items --- */
+.scroll-stack-item {
+  /* This enables the stacking effect */
+  position: -webkit-sticky; /* Safari support */
+  position: sticky;
+  top: 0;
+  
+  width: 100%;
+  
+  /* IMPORTANT: 
+     1. Overflow hidden clips content (like border-radius).
+     2. A shadow creates depth between stacked cards.
+  */
+  overflow: hidden;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15); 
+  
+  /* Ensure background is opaque so we don't see content behind */
+  background-color: #fff; 
+  
+  /* Force items to be at least full screen height so the stacking is visible */
+  min-height: 100vh;
+  
+  /* Optional: Smooth transition if you add scaling effects later */
+  transition: transform 0.3s ease-out;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 991px) {
+  .scroll-stack-item {
+    /* We removed the 'position: relative' override.
+       Now 'position: sticky' from above applies here too.
+    */
+    
+    /* Optional: slightly reduce shadow size on mobile for cleaner look */
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1); 
+    
+    /* Ensure height accounts for mobile address bars */
+    min-height: 100vh;
+    min-height: 100dvh; /* dynamic viewport height for modern browsers */
+  }
+}

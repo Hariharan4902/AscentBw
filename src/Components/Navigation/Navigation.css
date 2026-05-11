@@ -1,0 +1,429 @@
+/* Navigation & Animations */
+.yo-navbar {
+  position: absolute;
+  /* Logo scrolls away with content */
+  top: 6%;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.yo-nav-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 4% !important;
+}
+
+.yo-logo img {
+  height: 60px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+/* Fixed 3-Dot Kebab Trigger */
+.yo-menu-trigger {
+  position: fixed;
+  top: 12%;
+  /* Desktop X, Y Position */
+  right: 5%;
+  cursor: pointer;
+  padding: 15px;
+  z-index: 10001;
+  transition: opacity 0.4s ease;
+}
+
+.yo-menu-trigger.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 35px;
+  height: 24px;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #F99D24;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+/* Hover Animation for Hamburger */
+.yo-menu-trigger:hover .hamburger-icon span:nth-child(2) {
+  transform: translateX(5px);
+}
+
+.yo-menu-trigger:hover .hamburger-icon span:nth-child(1) {
+  transform: translateX(-5px);
+}
+
+/* Full Screen Overlay - FADE TRANSITION */
+.yo-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: #091223;
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.yo-menu-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Overlay Header with Centered Logo and Close Button at same position */
+.yo-menu-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 5%;
+  height: 200px;
+  /* Aligns header content area */
+  display: flex;
+  justify-content: flex-start;
+  /* Center the logo */
+  align-items: center;
+}
+
+
+.overlay-logo img {
+  height: 70px;
+}
+
+.yo-menu-close {
+  position: fixed;
+  /* Same position as trigger */
+  top: 10%;
+  right: 6%;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 10003;
+  transition: transform 0.4s ease;
+}
+
+.yo-menu-close:hover {
+  transform: rotate(90deg);
+}
+
+.close-icon {
+  font-size: 4rem;
+  font-weight: 200;
+  line-height: 1;
+}
+
+/* Navigation Links - STAGGERED FADE + UP SLIDE */
+.nav-links-wrapper {
+  display: flex;
+  gap: 80px;
+}
+
+.nav-item-group {
+  text-align: left;
+  cursor: pointer;
+  /* opacity: 0; */
+  /* Moved to .nav-item-inner */
+  /* transform: translateX(50px); */
+  /* Moved to .nav-item-inner */
+  /* transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); */
+  /* Moved to .nav-item-inner */
+}
+
+.nav-item-inner {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.yo-menu-overlay.active .nav-item-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* .yo-menu-overlay.active .nav-item-group { */
+/* Replaced by .nav-item-inner */
+/*   opacity: 1; */
+/*   transform: translateX(0); */
+/* } */
+
+/* .nav-number removed */
+
+.nav-link-text {
+  color: white;
+  font-size: 3.5rem;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  letter-spacing: -2px;
+}
+
+.nav-link-text:hover {
+  color: #F99D25;
+}
+
+/* Overlay Footer */
+.overlay-footer {
+  position: absolute;
+  bottom: 80px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+  left: 0;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  /* Center icons */
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 25px;
+  width: 100%;
+}
+
+.social-links a {
+  color: white;
+  font-size: 1.4rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links a:hover {
+  color: #F99D25;
+  transform: translateY(-3px);
+}
+
+.footer-info {
+  color: #616e88;
+  font-size: 14px;
+  margin: 0;
+  letter-spacing: 0.5px;
+  max-width: 90%;
+}
+
+/* Responsive Customizations */
+@media (max-width: 991px) {
+  .yo-navbar {
+    height: 100px;
+    top: 20px;
+    /* Aligns logo visually with the 64px dot trigger */
+    position: absolute;
+  }
+
+  .yo-nav-container {
+    padding: 0 40px !important;
+  }
+
+  .yo-logo img {
+    height: 28px;
+  }
+
+  /* Kebab Trigger & Close Button: EXACT POSITION as per yellowoctopus.com.sg */
+  .yo-menu-trigger,
+  .yo-menu-close {
+    top: 6%;
+    right: 40px;
+  }
+
+  .hamburger-icon {
+    width: 28px;
+    height: 18px;
+  }
+
+  .hamburger-icon span {
+    height: 2px;
+  }
+
+  .close-icon {
+    font-size: 32px;
+  }
+
+  /* Full Screen Overlay */
+  .yo-menu-overlay {
+    background: #091223;
+    /* Matched dark color */
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding: 0;
+  }
+
+  .yo-menu-header {
+    height: auto;
+    padding: 0;
+  }
+
+  .overlay-logo {
+    top: 60px;
+    /* Adjusted to avoid overlap with nav links */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .overlay-logo img {
+    height: 40px;
+  }
+
+  /* Nav Reveal Animation - Staggered Vertical List */
+  .overlay-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 100px;
+  }
+
+  .nav-links-wrapper {
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 0;
+    /* Removed large margin to use flex-centering */
+    align-items: center;
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-item-inner {
+    transform: translateY(20px);
+    /* Targeted reveal slide distance */
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .nav-link-text {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Extra small screens */
+  @media (max-width: 375px) {
+    .nav-link-text {
+      font-size: 24px;
+    }
+    .overlay-logo img {
+      height: 40px;
+    }
+    .overlay-logo {
+      top: 40px;
+    }
+    .overlay-content {
+      padding-top: 100px;
+    }
+    .nav-number {
+      font-size: 11px;
+    }
+  }
+
+  /* .nav-number removed */
+
+  /* Footer Positioning */
+  .overlay-footer {
+    bottom: 40px;
+    padding: 0 10px;
+  }
+
+  .social-links {
+    margin-bottom: 20px;
+    gap: 20px;
+  }
+
+  .social-links a {
+    font-size: 1.2rem;
+  }
+
+  .footer-info {
+    font-size: 13px;
+    padding: 0 15px;
+    line-height: 1.4;
+    color: #616e88;
+    max-width: 100%;
+  }
+
+  /* Hero Video Mobile Adjustments */
+  .hero-title {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* HeroVideo.css Base Styles */
+.hero-video-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #fff;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #8acbc3;
+  /* Matching the Teal from your video */
+}
+
+.audio-control {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 10;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.5);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}

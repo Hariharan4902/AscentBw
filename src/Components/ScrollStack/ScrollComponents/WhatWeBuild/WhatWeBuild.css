@@ -1,0 +1,32 @@
+.velocity-wrapper {
+  background-color: #ffffff;
+  min-height: 100vh; /* Dynamic viewport height */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centers the whole block of text */
+  overflow: hidden;
+  padding: 20px 0; /* Minimal padding to avoid touching edges */
+}
+
+.velocity-container {
+  display: flex;
+  flex-direction: column;
+  /* Adjust the gap between moving lines */
+  gap: 15px; 
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .velocity-wrapper {
+    /* Ensure no extra padding at top/bottom on mobile */
+    padding: 10px 0; 
+    justify-content: space-evenly; /* Distributes rows across the full height */
+  }
+  
+  .velocity-container {
+    height: 90vh; /* Forces the container to take up most of the screen */
+    justify-content: space-between;
+    gap: 5px; /* Tighter gaps to fit more rows */
+  }
+}
